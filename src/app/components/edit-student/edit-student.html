@@ -1,0 +1,92 @@
+<div class="mx-auto max-w-2xl px-4 py-6">
+  <h1 class="mb-6 text-2xl font-bold text-gray-800">Update Student</h1>
+
+  <form [formGroup]="addStudent" (ngSubmit)="studentFormSubmit()" class="space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Name</label>
+      <input type="text" formControlName="name" placeholder="Enter Name" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || name?.touched) && name?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Name is required</div>
+      }
+      @if ((isSubmitted || name?.touched) && name?.hasError('maxlength')) {
+        <div class="mt-1 text-xs text-red-600">Name maximum 20 characters ka hona chahiye</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Email</label>
+      <input type="email" formControlName="email" placeholder="Enter Email" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || email?.touched) && email?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Email is required</div>
+      }
+      @if ((isSubmitted || email?.touched) && email?.hasError('email')) {
+        <div class="mt-1 text-xs text-red-600">Valid email enter karo</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Class</label>
+      <input type="text" formControlName="class" placeholder="Enter Class" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || class?.touched) && class?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Class is required</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Fees</label>
+      <input type="text" formControlName="fees" placeholder="Enter Fees" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || fees?.touched) && fees?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Fees is required</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Phone</label>
+      <input type="text" formControlName="phone" placeholder="Enter Phone" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || phone?.touched) && phone?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Phone number is required</div>
+      }
+      @if ((isSubmitted || phone?.touched) && phone?.hasError('maxlength')) {
+        <div class="mt-1 text-xs text-red-600">Phone number maximum 10 digits ka hona chahiye</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Age</label>
+      <input type="text" formControlName="age" placeholder="Enter Age" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || age?.touched) && age?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Age is required</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Gender</label>
+      <select formControlName="gender" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+        <option value="">Select</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+      @if ((isSubmitted || gender?.touched) && gender?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Gender select karo</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Date</label>
+      <input type="date" formControlName="admissionDate" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+      @if ((isSubmitted || admissionDate?.touched) && admissionDate?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Admission date select karo</div>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-gray-700">Enter Address</label>
+      <textarea formControlName="address" placeholder="Enter Address" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"></textarea>
+      @if ((isSubmitted || address?.touched) && address?.hasError('required')) {
+        <div class="mt-1 text-xs text-red-600">Address is required</div>
+      }
+    </div>
+
+    <button type="submit" class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 cursor-pointer">Update Student</button>
+  </form>
+</div>

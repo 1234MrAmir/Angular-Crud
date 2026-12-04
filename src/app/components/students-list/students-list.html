@@ -1,0 +1,66 @@
+
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+  <h2 class="text-3xl font-bold underline">Student Management</h2>
+  <p class="subtitle">Manage all registered students</p>
+
+  <div class="table-wrapper m-1">
+   <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+  <table class="min-w-full divide-y divide-gray-200 bg-white text-left text-sm text-gray-700">
+    <thead class="bg-gray-100 text-xs font-semibold uppercase tracking-wider text-gray-600">
+      <tr>
+        <th class="px-4 py-3">ID</th>
+        <th class="px-4 py-3">Name</th>
+        <th class="px-4 py-3">Email</th>
+        <th class="px-4 py-3">Class</th>
+        <th class="px-4 py-3">Age</th>
+        <th class="px-4 py-3">Admission Date</th>
+        <th class="px-4 py-3">Fees</th>
+        <th class="px-4 py-3">Gender</th>
+        <th class="px-4 py-3">Phone</th>
+        <th class="px-4 py-3 text-center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-gray-200">
+      @for (Student of StudentsList(); track Student.id) {
+        <tr class="transition-colors hover:bg-gray-50">
+          <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">{{ Student.id }}</td>
+          <td class="student-name whitespace-nowrap px-4 py-3 font-medium text-gray-800">{{ Student.name }}</td>
+          <td class="whitespace-nowrap px-4 py-3">{{ Student.email }}</td>
+          <td class="whitespace-nowrap px-4 py-3">{{ Student.class }}</td>
+          <td class="whitespace-nowrap px-4 py-3">{{ Student.age }}</td>
+          <td class="whitespace-nowrap px-4 py-3">{{ Student.admissionDate }}</td>
+          <td class="whitespace-nowrap px-4 py-3 font-medium text-emerald-700">₹{{ Student.fees }}</td>
+          <td class="whitespace-nowrap px-4 py-3">{{ Student.gender }}</td>
+          <td class="whitespace-nowrap px-4 py-3">{{ Student.phone }}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-center space-x-2">
+            <button
+              type="button"
+              (click)="edidStudent(Student.id)"
+              class="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700 cursor-pointer"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              (click)="deleteSingleStudent(Student.id)"
+              class="rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-red-700 cursor-pointer"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="10" class="empty-message px-4 py-8 text-center text-sm text-gray-500">
+            No students found!
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+  </div>
+
+</div>
