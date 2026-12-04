@@ -6,7 +6,7 @@ import { IStudence } from './ICommonService';
     providedIn: 'root'
 })
 export class CommonServices {
-    apiUrl = 'https://localhost:7108/api/Home/students';
+    apiUrl = 'http://angular-crud.runasp.net/api/home/students';
 
     constructor(private http: HttpClient) { }
 
